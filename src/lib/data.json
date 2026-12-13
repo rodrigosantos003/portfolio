@@ -1,6 +1,15 @@
 {
-  "pages": ["About Me", "Experience", "Projects", "Contacts"],
-  "ignoredRepos": ["rodrigosantos003", "labs-ei", "portfolio"],
+  "pages": [
+    "About Me",
+    "Experience",
+    "Projects",
+    "Contacts"
+  ],
+  "ignoredRepos": [
+    "rodrigosantos003",
+    "labs-ei",
+    "portfolio"
+  ],
   "stack": [
     "Node.js",
     "PostgreSQL",
@@ -26,7 +35,9 @@
         "Implementation of unit tests with Vitest",
         "Integration of software observability using SigNoz",
         "Use of AI-assisted development in the development workflow",
-        "Acting as the technical representative in client meetings"
+        "Acting as the technical representative in client meetings",
+        "Usage of AWS services for the deployment and availability of the apps in different environments",
+        "Implementation of a CI/CD pipeline for the automated release of iOS and Android apps using Fastlane and GitHub Actions"
       ]
     },
     {
