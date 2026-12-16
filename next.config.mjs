@@ -1,5 +1,3 @@
-import { withRedact } from '@tanstack/redact/next';
-
 /** @type {import('next').NextConfig} */
 const nextConfig = {
     images: {
@@ -10,4 +8,4 @@ const nextConfig = {
     }
 };
 
-export default withRedact(nextConfig);
+export default nextConfig;
