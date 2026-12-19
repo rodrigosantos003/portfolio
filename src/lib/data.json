@@ -1,15 +1,6 @@
 {
-  "pages": [
-    "About Me",
-    "Experience",
-    "Projects",
-    "Contacts"
-  ],
-  "ignoredRepos": [
-    "rodrigosantos003",
-    "labs-ei",
-    "portfolio"
-  ],
+  "pages": ["About", "Experience", "Projects", "Contacts"],
+  "ignoredRepos": ["rodrigosantos003", "labs-ei", "portfolio"],
   "stack": [
     "Node.js",
     "PostgreSQL",

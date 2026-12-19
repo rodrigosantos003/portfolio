@@ -12,7 +12,7 @@ import {
 const About = () => {
   const experienceYears = calculateExperience();
   return (
-    <section id="About Me" className="about-section">
+    <section id="About" className="about-section">
       <div className="hero">
         <p className="status-badge">
           <span className="status-dot" aria-hidden="true" />
