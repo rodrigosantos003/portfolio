@@ -6,6 +6,8 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
+    "lint": "eslint .",
+    "lint:fix": "eslint . --fix",
     "add:experience": "node scripts/add-experience.mjs",
     "add:bullets": "node scripts/add-bullets.mjs",
     "edit:bullets": "node scripts/edit-bullets.mjs"
@@ -23,7 +25,8 @@
   },
   "devDependencies": {
     "eslint": "^10.17.0",
-    "eslint-config-next": "16.5.2"
+    "eslint-config-next": "16.5.2",
+    "typescript": "~6.0.0"
   },
   "browserslist": [
     "chrome >= 111",

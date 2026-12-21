@@ -4,7 +4,6 @@ import { ArrowRight } from "lucide-react";
 import data from "@/lib/data.json";
 import {
   calculateExperience,
-  getCurrentCompany,
   getCurrentRole,
   highlightTechnologies,
 } from "../../lib/helpers";
@@ -14,10 +13,6 @@ const About = () => {
   return (
     <section id="About" className="about-section">
       <div className="hero">
-        <p className="status-badge">
-          <span className="status-dot" aria-hidden="true" />
-          {getCurrentRole()} at {getCurrentCompany()}
-        </p>
         <h1 className="hero-title">
           Rodrigo Santos
           <br />
@@ -51,7 +46,7 @@ const About = () => {
             height={350}
             sizes="(max-width: 768px) 240px, 360px"
             alt="About Rodrigo Santos"
-            priority
+            preload
             placeholder="blur"
             blurDataURL="data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAYEBQYFBAYGBQYHBwYIChAKCgkJChQODwwQFxQYGBcUFhYaHSUfGhsjHBYWICwgIyYnKSopGR8tMC0oMCUoKSj/2wBDAQcHBwoIChMKChMoGhYaKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCj/wAARCAABAAEDASIAAhEBAxEB/8QAFQABAQAAAAAAAAAAAAAAAAAAAAv/xAAhEAACAQMDBQAAAAAAAAAAAAABAgMABAUGIWGRkqGx0f/EABUBAQEAAAAAAAAAAAAAAAAAAAMF/8QAGhEAAgIDAAAAAAAAAAAAAAAAAQIAEgMRkf/aAAwDAQACEQMRAD8AltJagyeH0AthI5xdrLcNM91BF5pX2HaH9bcfaSXWGaRmknyLli5xJNEsKgs7yNjxCJ5l5aPg8WuYfzj8hbgUKzOOtKqZeM+0FZD9Q3CyYzxLlw/rL9O3d0/0BLFX9zTgfCKhLqbagBhfVCBOkYKpBAy6n/7c8vp0hFRJhzpPmMLEqKPr7Qb1tHYyE5nGlT+CjfJZSNZWzjQdPGpKCkZlm8O7EpFfF7v1LbBEWNjD/P8APKQDzKUWEHuKu+YKa6YUqhttjOZw1Ocp/wB6hE2tXGxmXCaOdIDXOEpVJbmOX0oVJGcyKHn6O5f7/9k="
             style={{
@@ -63,9 +58,9 @@ const About = () => {
 
         <div className="tile about-text reveal">
           <p>
-            I'm a software engineer with {experienceYears}+ years of experience
-            in software development, specialising in fullstack development,
-            system integration and cloud.
+            I&apos;m a software engineer with {experienceYears}+ years of
+            experience in software development, specialising in fullstack
+            development, system integration and cloud.
           </p>
           <p>
             {highlightTechnologies(
@@ -74,9 +69,8 @@ const About = () => {
           </p>
           <p>
             Being a tech enthusiast, I&apos;m always on the lookout for the
-            latest trends and advances in the industry. I&apos;m currently
-            working as a <strong>{getCurrentRole()}</strong> at{" "}
-            <strong>{getCurrentCompany()}</strong>.
+            latest trends and advances in the industry. Currently{" "}
+            {getCurrentRole()}.
           </p>
         </div>
 

@@ -11,6 +11,13 @@ export default function ProjectsClient({ repos, techStack }) {
   const [pageSlide, setPageSlide] = useState(null);
   const [selectedTech, setSelectedTech] = useState([]);
 
+  const [prevTech, setPrevTech] = useState(selectedTech);
+  if (selectedTech !== prevTech) {
+    setPrevTech(selectedTech);
+    setCurrentPage(1);
+    setPageSlide(null);
+  }
+
   const techOptions = useMemo(() => {
     const set = new Set();
 
@@ -42,11 +49,6 @@ export default function ProjectsClient({ repos, techStack }) {
     const startIndex = (currentPage - 1) * ITEMS_PER_PAGE;
     return filteredRepos.slice(startIndex, startIndex + ITEMS_PER_PAGE);
   }, [filteredRepos, currentPage]);
-
-  useEffect(() => {
-    setCurrentPage(1);
-    setPageSlide(null);
-  }, [selectedTech]);
 
   function goToPage(page) {
     setPageSlide(page > currentPage ? "next" : "prev");

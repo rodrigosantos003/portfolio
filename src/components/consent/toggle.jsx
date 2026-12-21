@@ -1,29 +1,17 @@
 "use client";
 
-import { useEffect, useState } from "react";
 import {
-  CONSENT_CHANGE_EVENT,
-  getAnalyticsConsent,
   isAnalyticsAllowed,
   setAnalyticsConsent,
 } from "@/lib/analytics-consent";
+import { useConsent, useReady } from "./use-consent";
 
 export default function ConsentToggle() {
-  const [enabled, setEnabled] = useState(true);
-  const [ready, setReady] = useState(false);
-
-  useEffect(() => {
-    const sync = () => setEnabled(isAnalyticsAllowed(getAnalyticsConsent()));
-    sync();
-    setReady(true);
-    window.addEventListener(CONSENT_CHANGE_EVENT, sync);
-    return () => window.removeEventListener(CONSENT_CHANGE_EVENT, sync);
-  }, []);
+  const ready = useReady();
+  const enabled = isAnalyticsAllowed(useConsent());
 
   function toggle() {
-    const next = !enabled;
-    setEnabled(next);
-    setAnalyticsConsent(next ? "granted" : "denied");
+    setAnalyticsConsent(enabled ? "denied" : "granted");
   }
 
   if (!ready) return null;

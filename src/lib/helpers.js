@@ -11,27 +11,44 @@ function monthDiff(start, end) {
   return toDate(start).until(toDate(end), { largestUnit: "months" }).months + 1;
 }
 
-function getDateYear(dateString) {
-  return toDate(dateString).year.toString();
+function hasEnded(end) {
+  if (!end) return false;
+
+  const today = Temporal.Now.plainDateISO();
+  return Temporal.PlainDate.compare(toDate(end), today) < 0;
 }
 
 export function calculateExperience() {
   const today = Temporal.Now.plainDateISO();
 
   const months = data.experiences.reduce(
-    (sum, { start, end }) => sum + monthDiff(start, end ?? today),
+    (sum, { start, end }) =>
+      sum + monthDiff(start, hasEnded(end) ? end : today),
     0,
   );
-
   return Math.floor(months / 12);
 }
 
-export function getCurrentRole() {
-  return data.experiences[0].role;
+function isCurrent({ start, end }) {
+  const today = Temporal.Now.plainDateISO();
+  const hasStarted = Temporal.PlainDate.compare(toDate(start), today) <= 0;
+
+  return hasStarted && !hasEnded(end);
 }
 
-export function getCurrentCompany() {
-  return data.experiences[0].company;
+function getCurrentExperience() {
+  return getExperiences().find((exp) => exp.current) ?? null;
+}
+
+export function getCurrentRole() {
+  const current = getCurrentExperience();
+  return current ? (
+    <>
+      working as a <strong>{current.role} at {current.company}</strong>
+    </>
+  ) : (
+    "Open to work"
+  );
 }
 
 const MONTHS = [
@@ -49,12 +66,11 @@ function formatDate(value) {
 
 function formatPeriod({ start, end }) {
   const from = formatDate(start);
-  const to = end ? formatDate(end) : "Now";
+  const to = hasEnded(end) ? formatDate(end) : "Now";
 
   return from === to ? from : `${from} — ${to}`;
 }
 
-// Experiences newest first, ongoing roles flagged, dates pre-formatted
 export function getExperiences() {
   return data.experiences
     .filter((exp) => exp.start)
@@ -63,7 +79,7 @@ export function getExperiences() {
     )
     .map((exp) => ({
       ...exp,
-      current: !exp.end,
+      current: isCurrent(exp),
       period: formatPeriod(exp),
     }));
 }
