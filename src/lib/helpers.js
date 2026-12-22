@@ -6,9 +6,9 @@ function toDate(value) {
   return Temporal.PlainDate.from(/^\d{4}$/.test(str) ? `${str}-01-01` : str);
 }
 
-function monthDiff(start, end) {
-  // +1 keeps your original "inclusive" counting
-  return toDate(start).until(toDate(end), { largestUnit: "months" }).months + 1;
+function daysBetween(start, end) {
+  // +1 para incluir o último dia
+  return toDate(start).until(toDate(end), { largestUnit: "days" }).days + 1;
 }
 
 function hasEnded(end) {
@@ -21,12 +21,20 @@ function hasEnded(end) {
 export function calculateExperience() {
   const today = Temporal.Now.plainDateISO();
 
-  const months = data.experiences.reduce(
-    (sum, { start, end }) =>
-      sum + monthDiff(start, hasEnded(end) ? end : today),
-    0,
-  );
-  return Math.floor(months / 12);
+  const days = data.experiences
+    .filter(
+      ({ start, volunteer }) =>
+        start &&
+        !volunteer &&
+        Temporal.PlainDate.compare(toDate(start), today) <= 0,
+    )
+    .reduce(
+      (sum, { start, end }) =>
+        sum + daysBetween(start, hasEnded(end) ? end : today),
+      0,
+    );
+
+  return Math.floor(days / 365.25);
 }
 
 function isCurrent({ start, end }) {

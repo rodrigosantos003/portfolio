@@ -17,6 +17,7 @@
       "company": "Dev2Grow",
       "url": "https://dev2grow.com",
       "role": "Software Engineer",
+      "volunteer": false,
       "start": "2025-04-28",
       "end": "2027-01-31",
       "description": [
@@ -36,6 +37,7 @@
       "company": "Board of the General Meeting of the Academic Association of the Polytechnic Institute of Setúbal",
       "url": "https://aaips.pt",
       "role": "Secretary",
+      "volunteer": true,
       "start": "2025",
       "end": "2025",
       "description": [
@@ -51,6 +53,7 @@
       "company": "Council of Representatives - Setúbal School of Technology",
       "url": "https://estsetubal.unips.pt/conhecer/organizacao-interna/conselho-representantes/",
       "role": "Student Representative",
+      "volunteer": true,
       "start": "2025",
       "end": "2025",
       "description": [
@@ -61,6 +64,7 @@
       "company": "Computer Engineering Course Group of the Academic Association of the Polytechnic Institute of Setúbal",
       "url": "https://aaips.pt",
       "role": "Secretary Member",
+      "volunteer": true,
       "start": "2024",
       "end": "2024",
       "description": [
@@ -74,6 +78,7 @@
       "company": "RightCo",
       "url": "https://www.rightco.pt",
       "role": "Software Development Intern",
+      "volunteer": false,
       "start": "2023-03-03",
       "end": "2023-07-03",
       "description": [
@@ -86,6 +91,7 @@
       "company": "Wyntegrate",
       "url": "https://www.wyntegrate.com/",
       "role": "Software Developer",
+      "volunteer": false,
       "start": "2021-08-01",
       "end": "2021-10-01",
       "description": [
@@ -97,6 +103,7 @@
       "company": "Wyntegrate",
       "url": "https://www.wyntegrate.com/",
       "role": "Software Development Intern",
+      "volunteer": false,
       "start": "2021-05-01",
       "end": "2021-07-01",
       "description": [
@@ -108,6 +115,7 @@
       "company": "Secretaria-Geral do Ambiente",
       "url": "https://www.sgambiente.gov.pt/",
       "role": "IT Intern",
+      "volunteer": false,
       "start": "2020-02-01",
       "end": "2020-03-01",
       "description": [
